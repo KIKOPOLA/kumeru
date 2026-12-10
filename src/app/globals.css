@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-muted: #f2f0ea;
+  --ink: #14111d;
+  --ink-muted: #524e5e;
+  --border: #e4e1d8;
+  --border-strong: #cbc6b9;
+  --brand: #d94e16;
+  --brand-hover: #bd400e;
+  --indigo: #4d29cc;
+  --obsidian: #120b20;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+  scrollbar-color: #cbc6b9 transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  caret-color: var(--brand);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tailwind v4 resets button cursor to default; restore interactive pointer feedback */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background-color: #fde3d5;
+  color: #14111d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Tactile button & input primitives */
+.btn-tactile,
+button:not(:disabled) {
+  transition:
+    background-color 150ms var(--ease-out-expo),
+    border-color 150ms var(--ease-out-expo),
+    color 150ms var(--ease-out-expo),
+    transform 110ms var(--ease-out-expo),
+    box-shadow 150ms var(--ease-out-expo);
+}
+
+button:not(:disabled):active,
+.btn-press:active {
+  transform: scale(0.982) translateY(0.5px);
+}
+
+.input-field {
+  border: 1px solid var(--border-strong);
+  background-color: #ffffff;
+  color: var(--ink);
+  transition:
+    border-color 160ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo);
+}
+
+.input-field:hover:not(:disabled):not(:focus) {
+  border-color: #9e9788;
+}
+
+.input-field:focus {
+  border-color: var(--ink);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(217, 78, 22, 0.13);
+  outline: none;
+}
+
+/* Smooth popover & dialog entrance */
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popover {
+  animation: popover-in 150ms var(--ease-out-expo);
+  transform-origin: top;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog[open] {
+  animation: dialog-in 180ms var(--ease-out-expo);
+}
+
+dialog::backdrop {
+  background: rgba(18, 11, 32, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+/* Child-carried card hover prevents pointer edge flicker */
+.event-card-shell .event-card-surface {
+  transition:
+    transform 220ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo);
+}
+
+.event-card-shell:hover .event-card-surface {
+  transform: translateY(-2px);
+  border-color: #14111d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .event-card-shell:hover .event-card-surface,
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
