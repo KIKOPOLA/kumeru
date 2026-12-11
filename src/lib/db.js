@@ -33,10 +33,8 @@ function getClient() {
   const client = new PrismaClient({
     adapter: new PrismaPg({ connectionString }),
   });
-  if (process.env.NODE_ENV !== "production") {
-    globalForPrisma.prisma = client;
-    globalForPrisma.prismaUrl = connectionString;
-  }
+  globalForPrisma.prisma = client;
+  globalForPrisma.prismaUrl = connectionString;
   return client;
 }
 

@@ -14,13 +14,15 @@ export const getCurrentUser = cache(async () => {
   });
 });
 
-// Safe for public shell headers: falls back to guest if DB is not yet connected.
+// Safe for public shell headers: falls back to guest if DB or session env is not yet configured.
 export async function getOptionalUser() {
   try {
     return await getCurrentUser();
   } catch (error) {
     unstable_rethrow(error);
-    if (isDatabaseUnavailable(error)) return null;
+    if (isDatabaseUnavailable(error) || String(error?.message ?? "").includes("SESSION_SECRET")) {
+      return null;
+    }
     throw error;
   }
 }
