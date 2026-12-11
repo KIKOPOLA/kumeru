@@ -195,17 +195,12 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  main,
+  .event-card-shell {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
   }
-  .event-card-shell:hover .event-card-surface,
-  button:not(:disabled):active,
-  .btn-press:hover:not(:disabled),
-  button:not(:disabled):hover {
+  .event-card-shell:hover .event-card-surface {
     transform: none;
   }
 }
