@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteEventAction, toggleEventStatusAction } from "@/actions/event-actions";
 import { formatPrice, formatShortDate } from "@/utils/event";
@@ -32,7 +32,7 @@ export function AdminEventRow({ event }) {
   }
 
   return (
-    <tr className="transition-colors hover:bg-[#faf9f6]">
+    <tr className="transition-colors hover:bg-[#eef1f6]">
       <td className="px-4 py-3.5">
         <div className="flex items-center gap-3">
           <Image
@@ -41,7 +41,7 @@ export function AdminEventRow({ event }) {
             width={40}
             height={48}
             unoptimized={event.poster?.startsWith("/media/")}
-            className="h-12 w-10 shrink-0 rounded-md border border-[#e4e1d8] bg-[#120b20] object-cover"
+            className="h-12 w-10 shrink-0 rounded-md border border-[#d5dbe5] bg-[#120b20] object-cover"
           />
           <div className="min-w-0">
             <p className="truncate font-semibold text-[#14111d]">{event.title}</p>
@@ -61,7 +61,7 @@ export function AdminEventRow({ event }) {
           className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold disabled:opacity-50 ${
             event.status === "PUBLISHED"
               ? "border-[#c4e3cf] bg-[#eef7f1] text-[#146c43] hover:bg-[#dff0e5]"
-              : "border-[#dbd7cc] bg-[#f2f0ea] text-[#524e5e] hover:bg-[#e5e2d9]"
+              : "border-[#dbd7cc] bg-[#e4e9f1] text-[#524e5e] hover:bg-[#e5e2d9]"
           }`}
         >
           {event.status}
@@ -70,19 +70,10 @@ export function AdminEventRow({ event }) {
       <td className="px-4 py-3.5 text-sm text-[#524e5e] tabular">{event._count?.bookmarks ?? 0}</td>
       <td className="px-4 py-3.5">
         <div className="flex items-center justify-end gap-1.5">
-          {event.status === "PUBLISHED" && (
-            <Link
-              href={`/events/${event.slug}`}
-              title="Lihat halaman publik"
-              className="btn-press inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4e1d8] bg-white text-[#524e5e] transition-colors hover:border-[#9e9788] hover:bg-[#f2f0ea] hover:text-[#14111d]"
-            >
-              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          )}
           <Link
             href={`/admin/events/${event.id}/edit`}
             title="Edit event"
-            className="btn-press inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4e1d8] bg-white text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#f2f0ea]"
+            className="btn-press inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d5dbe5] bg-white text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#e4e9f1]"
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
@@ -90,7 +81,7 @@ export function AdminEventRow({ event }) {
             type="button"
             onClick={() => setConfirmOpen(true)}
             title="Hapus event"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4e1d8] bg-white text-[#c62828] hover:border-[#efc2c2] hover:bg-[#fff2f2]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d5dbe5] bg-white text-[#c62828] hover:border-[#efc2c2] hover:bg-[#fff2f2]"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

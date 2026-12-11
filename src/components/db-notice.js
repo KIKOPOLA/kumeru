@@ -22,7 +22,7 @@ export function DbUnavailableNotice({ compact = false }) {
             lalu jalankan migrasi dan seed untuk menampilkan data nyata dari database.
           </p>
           {!compact && (
-            <pre className="mt-3 overflow-x-auto rounded-lg border border-[#e4d5cb] bg-[#14111d] px-3.5 py-2.5 font-mono text-xs text-[#faf9f6]">
+            <pre className="mt-3 overflow-x-auto rounded-lg border border-[#e4d5cb] bg-[#14111d] px-3.5 py-2.5 font-mono text-xs text-[#eef1f6]">
               npm run db:migrate{"\n"}npm run db:seed
             </pre>
           )}

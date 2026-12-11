@@ -96,7 +96,14 @@ export async function listRelatedEvents(event, limit = 3) {
 
 export async function listAdminEvents({ q = "", status, page = 1 }) {
   const where = {};
-  if (q) where.title = { contains: q, mode: "insensitive" };
+  if (q) {
+    where.OR = [
+      { title: { contains: q, mode: "insensitive" } },
+      { organizer: { contains: q, mode: "insensitive" } },
+      { location: { contains: q, mode: "insensitive" } },
+      { slug: { contains: q, mode: "insensitive" } },
+    ];
+  }
   if (status === "DRAFT" || status === "PUBLISHED") where.status = status;
   const total = await prisma.event.count({ where });
   const totalPages = Math.max(1, Math.ceil(total / 10));

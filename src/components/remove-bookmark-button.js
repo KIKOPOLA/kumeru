@@ -24,7 +24,7 @@ export function RemoveBookmarkButton({ eventId, eventTitle }) {
       type="button"
       disabled={isPending}
       onClick={handleRemove}
-      className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-[#e4e1d8] bg-[#faf9f6] px-3 text-xs font-medium text-[#524e5e] transition-colors hover:border-[#efc2c2] hover:bg-[#fff2f2] hover:text-[#c62828] disabled:opacity-50"
+      className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-[#d5dbe5] bg-[#eef1f6] px-3 text-xs font-medium text-[#524e5e] transition-colors hover:border-[#efc2c2] hover:bg-[#fff2f2] hover:text-[#c62828] disabled:opacity-50"
     >
       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
       {isPending ? "Menghapus..." : "Hapus dari Bookmark"}

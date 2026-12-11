@@ -12,7 +12,7 @@ async function AuthActions() {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e4e1d8] bg-[#faf9f6]/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-40 border-b border-[#cfd7e3] bg-white/95 backdrop-blur-xs">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-6">
           <BrandLogo size={34} />
@@ -35,8 +35,8 @@ export function Navbar() {
         <Suspense
           fallback={
             <div className="flex items-center gap-2">
-              <span className="h-9 w-20 animate-pulse rounded-lg bg-[#eae7de]" />
-              <span className="h-9 w-24 animate-pulse rounded-lg bg-[#eae7de]" />
+              <span className="h-9 w-20 animate-pulse rounded-lg bg-[#dde3ec]" />
+              <span className="h-9 w-24 animate-pulse rounded-lg bg-[#dde3ec]" />
             </div>
           }
         >

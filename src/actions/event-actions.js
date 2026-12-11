@@ -30,7 +30,7 @@ function readEventForm(formData) {
 
 function revalidateEvents(slug) {
   revalidatePath("/");
-  revalidatePath("/events");
+  revalidatePath("/events", "layout");
   if (slug) revalidatePath(`/events/${slug}`);
   revalidatePath("/admin");
   revalidatePath("/admin/events");

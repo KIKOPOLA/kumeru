@@ -46,7 +46,7 @@ export function ConfirmDialog({
             type="button"
             disabled={loading}
             onClick={onCancel}
-            className="h-9 rounded-lg border border-[#cbc6b9] bg-white px-3.5 text-sm font-medium text-[#14111d] hover:border-[#9e9788] hover:bg-[#f2f0ea] disabled:opacity-50"
+            className="h-9 rounded-lg border border-[#b9c2d0] bg-white px-3.5 text-sm font-medium text-[#14111d] hover:border-[#9e9788] hover:bg-[#e4e9f1] disabled:opacity-50"
           >
             {cancelLabel}
           </button>

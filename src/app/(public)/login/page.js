@@ -12,7 +12,7 @@ export const metadata = {
 async function LoginContent({ searchParamsPromise }) {
   const [user, sp] = await Promise.all([getOptionalUser(), searchParamsPromise]);
   if (user) {
-    redirect(user.role === "ADMIN" ? "/admin" : "/dashboard");
+    redirect(user.role === "ADMIN" ? "/admin" : "/");
   }
   const nextPath = typeof sp?.next === "string" ? sp.next : "";
   return <LoginForm nextPath={nextPath} />;
@@ -23,7 +23,7 @@ export default function LoginPage({ searchParams }) {
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-12 sm:py-16">
-      <div className="rounded-xl border border-[#e4e1d8] bg-white p-6 sm:p-8">
+      <div className="rounded-xl border border-[#d5dbe5] bg-white p-6 sm:p-8">
         <BrandLogo size={34} />
         <h1 className="mt-5 text-xl font-bold tracking-tight text-[#14111d]">
           Masuk ke KUMERU
@@ -33,13 +33,13 @@ export default function LoginPage({ searchParams }) {
         </p>
 
         <div className="mt-6">
-          <Suspense fallback={<div className="h-56 animate-pulse rounded-lg bg-[#f2f0ea]" />}>
+          <Suspense fallback={<div className="h-56 animate-pulse rounded-lg bg-[#e4e9f1]" />}>
             <LoginContent searchParamsPromise={searchParams} />
           </Suspense>
         </div>
 
         {isDev && (
-          <div className="mt-6 rounded-lg border border-[#e4e1d8] bg-[#faf9f6] p-3.5 text-xs text-[#524e5e]">
+          <div className="mt-6 rounded-lg border border-[#d5dbe5] bg-[#eef1f6] p-3.5 text-xs text-[#524e5e]">
             <p className="font-semibold text-[#14111d]">Akun Demo (khusus development):</p>
             <p className="mt-1 font-mono">Admin: admin@kumeru.test / Admin123!</p>
             <p className="mt-0.5 font-mono">User: user@kumeru.test / User123!</p>

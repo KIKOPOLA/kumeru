@@ -25,10 +25,10 @@ async function UsersContent({ searchParamsPromise }) {
 
   return (
     <div className="space-y-6">
-      <div className="overflow-hidden rounded-xl border border-[#e4e1d8] bg-white">
+      <div className="overflow-hidden rounded-xl border border-[#d5dbe5] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#e4e1d8] bg-[#faf9f6] text-xs font-semibold text-[#524e5e]">
+            <thead className="border-b border-[#d5dbe5] bg-[#eef1f6] text-xs font-semibold text-[#524e5e]">
               <tr>
                 <th className="px-5 py-3">Nama</th>
                 <th className="px-5 py-3">Email</th>
@@ -39,7 +39,7 @@ async function UsersContent({ searchParamsPromise }) {
             </thead>
             <tbody className="divide-y divide-[#efede6]">
               {result.users.map((u) => (
-                <tr key={u.id} className="hover:bg-[#faf9f6]">
+                <tr key={u.id} className="hover:bg-[#eef1f6]">
                   <td className="px-5 py-3.5 font-medium text-[#14111d]">{u.name}</td>
                   <td className="px-5 py-3.5 text-[#524e5e]">{u.email}</td>
                   <td className="px-5 py-3.5">
@@ -47,7 +47,7 @@ async function UsersContent({ searchParamsPromise }) {
                       className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${
                         u.role === "ADMIN"
                           ? "bg-[#f4f1fe] text-[#4d29cc]"
-                          : "bg-[#f2f0ea] text-[#14111d]"
+                          : "bg-[#e4e9f1] text-[#14111d]"
                       }`}
                     >
                       {u.role}
@@ -82,7 +82,7 @@ export default function AdminUsersPage({ searchParams }) {
         </p>
       </div>
 
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-[#eae7de]" />}>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-[#dde3ec]" />}>
         <UsersContent searchParamsPromise={searchParams} />
       </Suspense>
     </div>

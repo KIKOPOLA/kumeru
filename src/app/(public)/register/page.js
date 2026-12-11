@@ -12,7 +12,7 @@ export const metadata = {
 async function RegisterContent() {
   const user = await getOptionalUser();
   if (user) {
-    redirect(user.role === "ADMIN" ? "/admin" : "/dashboard");
+    redirect(user.role === "ADMIN" ? "/admin" : "/");
   }
   return <RegisterForm />;
 }
@@ -20,7 +20,7 @@ async function RegisterContent() {
 export default function RegisterPage() {
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-12 sm:py-16">
-      <div className="rounded-xl border border-[#e4e1d8] bg-white p-6 sm:p-8">
+      <div className="rounded-xl border border-[#d5dbe5] bg-white p-6 sm:p-8">
         <BrandLogo size={34} />
         <h1 className="mt-5 text-xl font-bold tracking-tight text-[#14111d]">
           Buat Akun KUMERU
@@ -30,7 +30,7 @@ export default function RegisterPage() {
         </p>
 
         <div className="mt-6">
-          <Suspense fallback={<div className="h-72 animate-pulse rounded-lg bg-[#f2f0ea]" />}>
+          <Suspense fallback={<div className="h-72 animate-pulse rounded-lg bg-[#e4e9f1]" />}>
             <RegisterContent />
           </Suspense>
         </div>

@@ -32,7 +32,7 @@ export default function AdminCategoriesPage() {
         </p>
       </div>
 
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-[#eae7de]" />}>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-[#dde3ec]" />}>
         <CategoriesContent />
       </Suspense>
     </div>

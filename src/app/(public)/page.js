@@ -46,10 +46,10 @@ async function HomeDiscoverySection() {
               <Link
                 key={cat.id}
                 href={`/events?category=${encodeURIComponent(cat.slug)}`}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#e4e1d8] bg-white px-3.5 py-2 text-sm font-medium text-[#14111d] transition-colors hover:border-[#14111d]"
+                className="btn-press inline-flex items-center gap-2 rounded-lg border border-[#cfd7e3] bg-white px-3.5 py-2 text-sm font-medium text-[#121521] transition-all hover:border-[#121521]"
               >
                 <span>{cat.name}</span>
-                <span className="rounded bg-[#f2f0ea] px-1.5 py-0.5 font-mono text-xs text-[#524e5e] tabular">
+                <span className="rounded bg-[#e4e9f1] px-1.5 py-0.5 font-mono text-xs text-[#4b5568] tabular">
                   {cat._count.events}
                 </span>
               </Link>
@@ -70,15 +70,18 @@ async function HomeDiscoverySection() {
           </div>
           <Link
             href="/events"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#d94e16] hover:text-[#bd400e]"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#d94e16] hover:text-[#bd400e]"
           >
             Lihat seluruh event
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
         {events.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-[#e4e1d8] bg-white p-8 text-center">
+          <div className="mt-6 rounded-xl border border-[#d5dbe5] bg-white p-8 text-center">
             <p className="text-base font-semibold text-[#14111d]">Belum ada agenda mendatang</p>
             <p className="mt-1 text-sm text-[#524e5e]">
               Cek seluruh arsip event atau kembali lagi nanti untuk jadwal terbaru.
@@ -105,14 +108,14 @@ async function HomeDiscoverySection() {
 export default function HomePage() {
   return (
     <div>
-      <section className="border-b border-[#e4e1d8] bg-[#120b20] text-[#faf9f6]">
+      <section className="border-b border-[#251f3d] bg-[#161229] text-[#eef1f6]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="max-w-2xl">
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
               Temukan agenda teknologi, kreatif, workshop, dan musik di sekitarmu.
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#cfc9dc]">
-              KUMERU mengumpulkan informasi seminar, konferensi, bootcamp, dan kegiatan komunitas dalam satu direktori yang rapi — lengkap dengan jadwal, biaya, dan tautan pendaftaran resmi.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#cfd3e3]">
+              KUMERU mengumpulkan informasi seminar, konferensi, bootcamp, dan kegiatan komunitas dalam satu direktori yang rapi — lengkap dengan jadwal, biaya, dan informasi pendaftaran resmi.
             </p>
 
             <form
@@ -133,12 +136,12 @@ export default function HomePage() {
                   name="q"
                   type="search"
                   placeholder="Cari topik, nama acara, atau kota (mis. Surabaya, Online)..."
-                  className="h-12 w-full rounded-lg border border-[#32294a] bg-white pl-10 pr-4 text-sm text-[#14111d] placeholder:text-[#6d6978] focus:border-[#d94e16] focus:outline-none"
+                  className="h-12 w-full rounded-lg border border-[#32294a] bg-white pl-10 pr-4 text-sm text-[#121521] placeholder:text-[#6d6978] focus:border-[#d94e16] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#d94e16] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#bd400e]"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#d94e16] px-6 text-sm font-semibold text-white hover:bg-[#bd400e]"
               >
                 Cari Event
               </button>
@@ -148,25 +151,25 @@ export default function HomePage() {
               <span>Filter cepat:</span>
               <Link
                 href="/events?type=FREE"
-                className="rounded-md border border-[#2f2646] bg-[#1c1330] px-2.5 py-1 text-[#ebe7f3] hover:border-[#d94e16]"
+                className="btn-press rounded-md border border-[#352d52] bg-[#211b3b] px-2.5 py-1 text-[#eef1f6] hover:border-[#d94e16]"
               >
                 Event Gratis
               </Link>
               <Link
                 href="/events?q=Surabaya"
-                className="rounded-md border border-[#2f2646] bg-[#1c1330] px-2.5 py-1 text-[#ebe7f3] hover:border-[#d94e16]"
+                className="btn-press rounded-md border border-[#352d52] bg-[#211b3b] px-2.5 py-1 text-[#eef1f6] hover:border-[#d94e16]"
               >
                 Surabaya
               </Link>
               <Link
                 href="/events?q=Online"
-                className="rounded-md border border-[#2f2646] bg-[#1c1330] px-2.5 py-1 text-[#ebe7f3] hover:border-[#d94e16]"
+                className="btn-press rounded-md border border-[#352d52] bg-[#211b3b] px-2.5 py-1 text-[#eef1f6] hover:border-[#d94e16]"
               >
                 Online
               </Link>
               <Link
                 href="/events?date=upcoming"
-                className="rounded-md border border-[#2f2646] bg-[#1c1330] px-2.5 py-1 text-[#ebe7f3] hover:border-[#d94e16]"
+                className="btn-press rounded-md border border-[#352d52] bg-[#211b3b] px-2.5 py-1 text-[#eef1f6] hover:border-[#d94e16]"
               >
                 Akan Datang
               </Link>

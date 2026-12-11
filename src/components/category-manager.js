@@ -51,7 +51,7 @@ export function CategoryManager({ categories = [] }) {
     <div className="space-y-6">
       <form
         action={createFormAction}
-        className="flex flex-col gap-3 rounded-xl border border-[#e4e1d8] bg-white p-5 sm:flex-row sm:items-start"
+        className="flex flex-col gap-3 rounded-xl border border-[#d5dbe5] bg-white p-5 sm:flex-row sm:items-start"
       >
         <div className="flex-1">
           <label htmlFor="cat-name" className="sr-only">
@@ -81,12 +81,12 @@ export function CategoryManager({ categories = [] }) {
         </button>
       </form>
 
-      <div className="overflow-hidden rounded-xl border border-[#e4e1d8] bg-white">
+      <div className="overflow-hidden rounded-xl border border-[#d5dbe5] bg-white">
         {categories.length === 0 ? (
           <div className="p-8 text-center text-sm text-[#524e5e]">Belum ada kategori terdaftar.</div>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#e4e1d8] bg-[#faf9f6] text-xs font-semibold text-[#524e5e]">
+            <thead className="border-b border-[#d5dbe5] bg-[#eef1f6] text-xs font-semibold text-[#524e5e]">
               <tr>
                 <th className="px-5 py-3">Nama Kategori</th>
                 <th className="px-5 py-3">Slug</th>
@@ -96,7 +96,7 @@ export function CategoryManager({ categories = [] }) {
             </thead>
             <tbody className="divide-y divide-[#efede6]">
               {categories.map((cat) => (
-                <tr key={cat.id} className="hover:bg-[#faf9f6]">
+                <tr key={cat.id} className="hover:bg-[#eef1f6]">
                   <td className="px-5 py-3.5 font-medium text-[#14111d]">
                     {editingId === cat.id ? (
                       <input
@@ -140,7 +140,7 @@ export function CategoryManager({ categories = [] }) {
                             disabled={isPending}
                             onClick={() => setEditingId(null)}
                             title="Batal"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#cbc6b9] bg-white text-[#524e5e] hover:bg-[#f2f0ea]"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#b9c2d0] bg-white text-[#524e5e] hover:bg-[#e4e9f1]"
                           >
                             <X className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -151,7 +151,7 @@ export function CategoryManager({ categories = [] }) {
                             type="button"
                             onClick={() => startEdit(cat)}
                             title="Ubah nama kategori"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4e1d8] bg-white text-[#14111d] hover:bg-[#f2f0ea]"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d5dbe5] bg-white text-[#14111d] hover:bg-[#e4e9f1]"
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -159,7 +159,7 @@ export function CategoryManager({ categories = [] }) {
                             type="button"
                             onClick={() => setDeletingCat(cat)}
                             title="Hapus kategori"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4e1d8] bg-white text-[#c62828] hover:border-[#efc2c2] hover:bg-[#fff2f2]"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#d5dbe5] bg-white text-[#c62828] hover:border-[#efc2c2] hover:bg-[#fff2f2]"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>

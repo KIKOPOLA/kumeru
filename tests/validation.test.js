@@ -116,12 +116,12 @@ describe("Validation & Security Schemas", () => {
   });
 
   it("prevents open redirect attacks on login next parameter", () => {
-    expect(safeRedirect("/events/indonesia-tech-connect-2026", "/dashboard")).toBe(
+    expect(safeRedirect("/events/indonesia-tech-connect-2026")).toBe(
       "/events/indonesia-tech-connect-2026"
     );
-    expect(safeRedirect("https://evil.example.com", "/dashboard")).toBe("/dashboard");
-    expect(safeRedirect("//evil.example.com", "/dashboard")).toBe("/dashboard");
-    expect(safeRedirect("/\\evil.example.com", "/dashboard")).toBe("/dashboard");
+    expect(safeRedirect("https://evil.example.com")).toBe("/");
+    expect(safeRedirect("//evil.example.com")).toBe("/");
+    expect(safeRedirect("/\\evil.example.com")).toBe("/");
   });
 
   it("sanitizes invalid search/filter query parameters gracefully", () => {

@@ -42,7 +42,7 @@ async function AdminEventsContent({ searchParamsPromise }) {
 
       <AdminEventsFilter key={`${q}:${status}`} initialQ={q} initialStatus={status} />
 
-      <div className="overflow-hidden rounded-xl border border-[#e4e1d8] bg-white">
+      <div className="overflow-hidden rounded-xl border border-[#d5dbe5] bg-white">
         {result.events.length === 0 ? (
           <div className="p-10 text-center">
             <p className="text-base font-semibold text-[#14111d]">Tidak ada event ditemukan</p>
@@ -53,7 +53,7 @@ async function AdminEventsContent({ searchParamsPromise }) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#e4e1d8] bg-[#faf9f6] text-xs font-semibold text-[#524e5e]">
+              <thead className="border-b border-[#d5dbe5] bg-[#eef1f6] text-xs font-semibold text-[#524e5e]">
                 <tr>
                   <th className="px-4 py-3">Event</th>
                   <th className="px-4 py-3">Kategori</th>
@@ -103,7 +103,7 @@ export default function AdminEventsPage({ searchParams }) {
         </Link>
       </div>
 
-      <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[#eae7de]" />}>
+      <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[#dde3ec]" />}>
         <AdminEventsContent searchParamsPromise={searchParams} />
       </Suspense>
     </div>

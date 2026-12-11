@@ -24,7 +24,7 @@ async function BookmarksContent() {
 
   if (bookmarks.length === 0) {
     return (
-      <div className="rounded-xl border border-[#e4e1d8] bg-white p-10 text-center">
+      <div className="rounded-xl border border-[#d5dbe5] bg-white p-10 text-center">
         <h2 className="text-base font-semibold text-[#14111d]">Daftar bookmark masih kosong</h2>
         <p className="mt-1 text-sm text-[#524e5e]">
           Klik tombol &ldquo;Simpan Bookmark&rdquo; pada halaman detail event untuk menyimpannya di sini.

@@ -1,15 +1,15 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
 import { SelectMenu } from "@/components/ui/select-menu";
 
-const TYPE_OPTIONS = [
-  { value: "", label: "Gratis & Berbayar" },
-  { value: "FREE", label: "Gratis (FREE)" },
-  { value: "PAID", label: "Berbayar (PAID)" },
+const TYPE_TABS = [
+  { value: "", label: "Semua Biaya" },
+  { value: "FREE", label: "Gratis" },
+  { value: "PAID", label: "Berbayar" },
 ];
 
 const DATE_OPTIONS = [
@@ -35,6 +35,21 @@ export function EventFilters({ categories = [], query = {} }) {
   const [type, setType] = useState(query.type ?? "");
   const [date, setDate] = useState(query.date ?? "");
   const [sort, setSort] = useState(query.sort ?? "newest");
+
+  const segRef = useRef(null);
+  const [segPill, setSegPill] = useState({ x: 0, w: 0, visible: false });
+
+  const updateSegPill = useCallback(() => {
+    const container = segRef.current;
+    if (!container) return;
+    const active = container.querySelector('[data-active="true"]');
+    if (!active) return;
+    setSegPill({ x: active.offsetLeft, w: active.offsetWidth, visible: true });
+  }, []);
+
+  useEffect(() => {
+    updateSegPill();
+  }, [type, updateSegPill]);
 
   const categoryOptions = [
     { value: "", label: "Semua Kategori" },
@@ -73,14 +88,16 @@ export function EventFilters({ categories = [], query = {} }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} method="GET" action="/events" className="rounded-xl border border-[#e4e1d8] bg-white p-4 sm:p-5">
+    <form onSubmit={handleSubmit} method="GET" action="/events" className="rounded-xl border border-[#cfd7e3] bg-white p-4 sm:p-5">
+      <input type="hidden" name="type" value={type} />
+
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="relative lg:col-span-4">
+        <div className="relative lg:col-span-5">
           <label htmlFor="filter-q" className="sr-only">
             Cari event
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#524e5e]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4b5568]"
             aria-hidden="true"
           />
           <input
@@ -100,14 +117,14 @@ export function EventFilters({ categories = [], query = {} }) {
                 setQ("");
                 pushFilters({ q: "", category, type, date, sort });
               }}
-              className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#6d6978] hover:bg-[#f2f0ea] hover:text-[#14111d]"
+              className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#6d6978] hover:bg-[#e4e9f1] hover:text-[#121521]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-3">
           <SelectMenu
             name="category"
             ariaLabel="Filter kategori"
@@ -117,20 +134,6 @@ export function EventFilters({ categories = [], query = {} }) {
             onChange={(val) => {
               setCategory(val);
               pushFilters({ q, category: val, type, date, sort });
-            }}
-          />
-        </div>
-
-        <div className="lg:col-span-2">
-          <SelectMenu
-            name="type"
-            ariaLabel="Filter biaya"
-            tone="subtle"
-            value={type}
-            options={TYPE_OPTIONS}
-            onChange={(val) => {
-              setType(val);
-              pushFilters({ q, category, type: val, date, sort });
             }}
           />
         </div>
@@ -164,14 +167,56 @@ export function EventFilters({ categories = [], query = {} }) {
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[#e4e9f1] pt-3.5">
+        <div
+          ref={segRef}
+          role="group"
+          aria-label="Filter biaya event"
+          className="relative inline-flex items-center rounded-lg border border-[#cfd7e3] bg-[#eef1f6] p-1"
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(${segPill.x}px, 0, 0)`,
+              width: `${segPill.w}px`,
+              opacity: segPill.visible ? 1 : 0,
+            }}
+            className="pointer-events-none absolute bottom-1 left-0 top-1 z-0 rounded-md bg-[#121521] shadow-xs transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          />
+          {TYPE_TABS.map((tab) => {
+            const active = type === tab.value;
+            return (
+              <button
+                key={tab.value || "all"}
+                type="button"
+                data-active={active ? "true" : "false"}
+                aria-pressed={active}
+                onClick={() => {
+                  setType(tab.value);
+                  pushFilters({ q, category, type: tab.value, date, sort });
+                }}
+                className={`relative z-10 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+                  active ? "text-white" : "text-[#4b5568] hover:text-[#121521]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {isPending && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4b5568]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              Memperbarui...
+            </span>
+          )}
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#14111d] px-4 text-sm font-medium text-white hover:bg-[#2a243b] disabled:opacity-65"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#121521] px-4 text-sm font-medium text-white hover:bg-[#252a3f] disabled:opacity-65"
           >
-            {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             Cari Event
           </button>
           {hasActiveFilter && (
@@ -181,17 +226,13 @@ export function EventFilters({ categories = [], query = {} }) {
                 e.preventDefault();
                 handleReset();
               }}
-              className="btn-press inline-flex h-9 items-center gap-1 rounded-lg border border-[#cbc6b9] bg-white px-3 text-sm font-medium text-[#524e5e] transition-colors hover:border-[#9e9788] hover:bg-[#f2f0ea] hover:text-[#14111d]"
+              className="btn-press inline-flex h-9 items-center gap-1 rounded-lg border border-[#b4bfd0] bg-white px-3 text-sm font-medium text-[#4b5568] hover:bg-[#e4e9f1] hover:text-[#121521]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
-              Reset Filter
+              Reset
             </Link>
           )}
         </div>
-
-        {isPending && (
-          <span className="text-xs font-medium text-[#524e5e]">Memperbarui daftar event...</span>
-        )}
       </div>
     </form>
   );

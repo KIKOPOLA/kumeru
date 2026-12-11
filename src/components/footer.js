@@ -5,7 +5,7 @@ export async function Footer() {
   "use cache";
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-auto border-t border-[#e4e1d8] bg-white">
+    <footer className="mt-auto border-t border-[#d5dbe5] bg-white">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           <div className="max-w-sm">
@@ -60,7 +60,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-[#e4e1d8] pt-6 text-xs text-[#524e5e] sm:flex-row">
+        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-[#d5dbe5] pt-6 text-xs text-[#524e5e] sm:flex-row">
           <p>© {year} KUMERU — Event Discovery Platform.</p>
           <p>Informasi harga & pendaftaran mengarah ke penyelenggara resmi masing-masing event.</p>
         </div>

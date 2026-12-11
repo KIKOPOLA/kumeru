@@ -1,53 +1,133 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Bookmark,
+  CalendarPlus,
+  FolderKanban,
+  LayoutDashboard,
+  ListFilter,
+  Settings,
+  Users,
+} from "lucide-react";
 
-export function TopNavLinks() {
+const ICONS = {
+  dashboard: LayoutDashboard,
+  events: ListFilter,
+  create: CalendarPlus,
+  categories: FolderKanban,
+  users: Users,
+  bookmarks: Bookmark,
+  settings: Settings,
+};
+
+export function SlidingNav({ items, className = "", itemClassName = "px-3 py-2", hoverSlide = false }) {
   const pathname = usePathname();
-  const items = [
-    { href: "/", label: "Beranda", match: (p) => p === "/" },
-    { href: "/events", label: "Jelajahi Event", match: (p) => p.startsWith("/events") },
-  ];
+  const containerRef = useRef(null);
+  const [pill, setPill] = useState({ x: 0, y: 0, w: 0, h: 0, visible: false });
+
+  const updatePill = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const activeEl = container.querySelector('[data-active="true"]');
+    if (!activeEl) {
+      setPill((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      return;
+    }
+    setPill({
+      x: activeEl.offsetLeft,
+      y: activeEl.offsetTop,
+      w: activeEl.offsetWidth,
+      h: activeEl.offsetHeight,
+      visible: true,
+    });
+  }, []);
+
+  useEffect(() => {
+    updatePill();
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(updatePill);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [pathname, updatePill]);
 
   return (
-    <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1.5">
+    <div ref={containerRef} className={`relative ${className}`}>
+      <span
+        aria-hidden="true"
+        style={{
+          transform: `translate3d(${pill.x}px, ${pill.y}px, 0)`,
+          width: `${pill.w}px`,
+          height: `${pill.h}px`,
+          opacity: pill.visible ? 1 : 0,
+        }}
+        className="pointer-events-none absolute left-0 top-0 z-0 rounded-lg bg-[#14111d] shadow-xs transition-[transform,width,height,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      />
       {items.map((item) => {
-        const active = item.match(pathname);
+        const active = item.exact
+          ? pathname === item.href
+          : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const Icon = item.icon ? ICONS[item.icon] : null;
         return (
           <Link
             key={item.href}
             href={item.href}
+            data-active={active ? "true" : "false"}
             aria-current={active ? "page" : undefined}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${itemClassName} ${
               active
-                ? "bg-[#14111d] text-white"
-                : "text-[#524e5e] hover:bg-[#f2f0ea] hover:text-[#14111d]"
+                ? "text-white [&_svg]:text-[#ff8f63]"
+                : "text-[#4b5568] hover:bg-[#e4e9f1]/70 hover:text-[#121521] [&_svg]:text-[#4b5568]"
             }`}
           >
-            {item.label}
+            {Icon && <Icon className="h-4 w-4 transition-colors duration-200" aria-hidden="true" />}
+            <span>{item.label}</span>
           </Link>
         );
       })}
+    </div>
+  );
+}
+
+const TOP_NAV_ITEMS = [
+  { href: "/", label: "Beranda", exact: true },
+  { href: "/events", label: "Jelajahi Event", exact: false },
+];
+
+export function TopNavLinks() {
+  return (
+    <nav aria-label="Navigasi utama" className="hidden md:block">
+      <SlidingNav items={TOP_NAV_ITEMS} className="flex items-center gap-1.5" itemClassName="px-3 py-1.5" />
     </nav>
   );
 }
 
-export function WorkspaceNavLink({ href, exact = false, children }) {
-  const pathname = usePathname();
-  const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+const USER_NAV_ITEMS = [
+  { href: "/dashboard", label: "Dashboard", icon: "dashboard", exact: true },
+  { href: "/bookmarks", label: "Bookmark Saya", icon: "bookmarks", exact: true },
+  { href: "/profile", label: "Pengaturan Profil", icon: "settings", exact: true },
+];
 
+export function UserWorkspaceNav() {
+  return <SlidingNav items={USER_NAV_ITEMS} className="flex items-center gap-1.5" />;
+}
+
+const ADMIN_NAV_ITEMS = [
+  { href: "/admin", label: "Ringkasan", icon: "dashboard", exact: true },
+  { href: "/admin/events", label: "Kelola Event", icon: "events", exact: true },
+  { href: "/admin/events/new", label: "Buat Event", icon: "create", exact: true },
+  { href: "/admin/categories", label: "Kategori", icon: "categories", exact: true },
+  { href: "/admin/users", label: "Pengguna", icon: "users", exact: true },
+];
+
+export function AdminSidebarNav() {
   return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={`inline-flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-        active
-          ? "bg-[#14111d] text-white [&_svg]:text-[#ff8f63]"
-          : "text-[#14111d] hover:bg-[#f2f0ea] [&_svg]:text-[#524e5e]"
-      }`}
-    >
-      {children}
-    </Link>
+    <SlidingNav
+      items={ADMIN_NAV_ITEMS}
+      className="flex gap-1.5 overflow-x-auto lg:flex-col lg:overflow-x-visible"
+    />
   );
 }

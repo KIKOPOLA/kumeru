@@ -22,7 +22,7 @@ export function ProfileSettingsForms({ user }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <form action={profileAction} className="rounded-xl border border-[#e4e1d8] bg-white p-6 space-y-4">
+      <form action={profileAction} className="rounded-xl border border-[#d5dbe5] bg-white p-6 space-y-4">
         <div>
           <h2 className="text-base font-bold text-[#14111d]">Informasi Profil</h2>
           <p className="mt-0.5 text-xs text-[#524e5e]">Perbarui nama tampilan akunmu.</p>
@@ -39,7 +39,7 @@ export function ProfileSettingsForms({ user }) {
             autoComplete="email"
             disabled
             value={user.email}
-            className="mt-1.5 h-10 w-full rounded-lg border border-[#e4e1d8] bg-[#f2f0ea] px-3 text-sm text-[#524e5e]"
+            className="mt-1.5 h-10 w-full rounded-lg border border-[#d5dbe5] bg-[#e4e9f1] px-3 text-sm text-[#524e5e]"
           />
         </div>
 
@@ -70,7 +70,7 @@ export function ProfileSettingsForms({ user }) {
         </button>
       </form>
 
-      <form action={pwAction} className="rounded-xl border border-[#e4e1d8] bg-white p-6 space-y-4">
+      <form action={pwAction} className="rounded-xl border border-[#d5dbe5] bg-white p-6 space-y-4">
         <div>
           <h2 className="text-base font-bold text-[#14111d]">Ubah Password</h2>
           <p className="mt-0.5 text-xs text-[#524e5e]">

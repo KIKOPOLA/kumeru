@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function BrandLogo({ size = 34, showTagline = false }) {
+export function BrandLogo({ size = 34, showTagline = false, href = "/" }) {
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5 group focus-visible:rounded-lg">
+    <Link href={href} className="inline-flex items-center gap-2.5 group focus-visible:rounded-lg">
       <span
         className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#120b20]"
         style={{ width: size, height: size }}

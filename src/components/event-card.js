@@ -6,7 +6,7 @@ import { EVENT_STATUS_LABEL, dateBadge, formatPrice, formatShortDate, formatTime
 const STATUS_STYLE = {
   UPCOMING: "bg-[#eef7f1] text-[#146c43] border-[#c4e3cf]",
   ONGOING: "bg-[#fff4ed] text-[#bd400e] border-[#f4cdb6]",
-  ENDED: "bg-[#f2f0ea] text-[#524e5e] border-[#dbd7cc]",
+  ENDED: "bg-[#e4e9f1] text-[#524e5e] border-[#dbd7cc]",
 };
 
 export function EventCard({ event, eager = false }) {
@@ -16,7 +16,7 @@ export function EventCard({ event, eager = false }) {
 
   return (
     <article className="event-card-shell group flex h-full flex-col">
-      <div className="event-card-surface flex flex-1 flex-col overflow-hidden rounded-xl border border-[#e4e1d8] bg-white">
+      <div className="event-card-surface flex flex-1 flex-col overflow-hidden rounded-xl border border-[#cfd7e3] bg-white">
         <Link href={`/events/${event.slug}`} className="relative block aspect-[4/5] w-full overflow-hidden bg-[#120b20]">
           <Image
             src={event.poster}
@@ -27,7 +27,7 @@ export function EventCard({ event, eager = false }) {
             unoptimized={event.poster?.startsWith("/media/")}
             className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
           />
-          <div className="absolute left-3 top-3 flex flex-col items-center rounded-lg border border-[#e4e1d8] bg-white px-2.5 py-1.5 text-center leading-none">
+          <div className="absolute left-3 top-3 flex flex-col items-center rounded-lg border border-[#d5dbe5] bg-white px-2.5 py-1.5 text-center leading-none">
             <span className="text-base font-bold text-[#14111d] tabular">{badge.day}</span>
             <span className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#524e5e]">
               {badge.month}
@@ -45,7 +45,7 @@ export function EventCard({ event, eager = false }) {
             <span className="font-semibold text-[#4d29cc]">{event.category?.name}</span>
             <span
               className={`rounded-md px-2 py-0.5 font-semibold tabular ${
-                isFree ? "bg-[#eef7f1] text-[#146c43]" : "bg-[#f2f0ea] text-[#14111d]"
+                isFree ? "bg-[#eef7f1] text-[#146c43]" : "bg-[#e4e9f1] text-[#14111d]"
               }`}
             >
               {formatPrice(event)}

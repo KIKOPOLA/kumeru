@@ -26,14 +26,14 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={`${jakarta.variable} ${mono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#faf9f6] text-[#14111d]">
+      <body className="min-h-full flex flex-col bg-[#e8edf4] text-[#121521]">
         {children}
         <Toaster
           position="bottom-right"
           toastOptions={{
             style: {
               background: "#14111d",
-              color: "#faf9f6",
+              color: "#eef1f6",
               border: "1px solid #2b243d",
               borderRadius: "10px",
               fontSize: "14px",

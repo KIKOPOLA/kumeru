@@ -27,7 +27,7 @@ export async function registerAction(_prevState, formData) {
   }
 
   revalidatePath("/", "layout");
-  redirect("/dashboard");
+  redirect("/");
 }
 
 export async function loginAction(_prevState, formData) {
@@ -40,16 +40,16 @@ export async function loginAction(_prevState, formData) {
   const parsed = parseForm(loginSchema, raw);
   if (parsed.errors) return { errors: parsed.errors, values };
 
-  let target = "/dashboard";
+  let target = "/";
   try {
     const user = await verifyCredentials(parsed.data);
     if (!user) {
       return { error: "Email atau password salah.", values };
     }
     await createSession(user.id);
-    const defaultTarget = user.role === "ADMIN" ? "/admin" : "/dashboard";
+    const defaultTarget = user.role === "ADMIN" ? "/admin" : "/";
     const candidate = safeRedirect(nextPath, defaultTarget);
-    target = user.role !== "ADMIN" && candidate.startsWith("/admin") ? "/dashboard" : candidate;
+    target = user.role !== "ADMIN" && candidate.startsWith("/admin") ? "/" : candidate;
   } catch (error) {
     return actionError(error, values);
   }

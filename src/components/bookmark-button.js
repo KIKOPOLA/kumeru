@@ -40,10 +40,15 @@ export function BookmarkButton({ eventId, eventSlug, initialBookmarked, isAuthen
       className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold transition-colors disabled:opacity-60 ${
         bookmarked
           ? "border-[#14111d] bg-[#14111d] text-white hover:bg-[#2a243b]"
-          : "border-[#cbc6b9] bg-white text-[#14111d] hover:bg-[#f2f0ea]"
+          : "border-[#b9c2d0] bg-white text-[#14111d] hover:bg-[#e4e9f1]"
       }`}
     >
-      <Bookmark className={`h-4 w-4 ${bookmarked ? "fill-current" : ""}`} aria-hidden="true" />
+      <Bookmark
+        className={`h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          bookmarked ? "scale-110 fill-current" : "scale-100"
+        }`}
+        aria-hidden="true"
+      />
       {bookmarked ? "Tersimpan di Bookmark" : "Simpan Bookmark"}
     </button>
   );

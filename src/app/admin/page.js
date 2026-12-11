@@ -45,7 +45,7 @@ async function AdminDashboardContent() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/admin/categories"
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#cbc6b9] bg-white px-4 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#b9c2d0] bg-white px-4 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
           >
             <FolderKanban className="h-4 w-4 text-[#524e5e]" aria-hidden="true" />
             Kelola Kategori
@@ -62,7 +62,7 @@ async function AdminDashboardContent() {
 
       <section aria-label="Statistik Aplikasi" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {statItems.map((item) => (
-          <div key={item.label} className="rounded-xl border border-[#e4e1d8] bg-white p-4">
+          <div key={item.label} className="rounded-xl border border-[#d5dbe5] bg-white p-4">
             <p className="text-xs font-medium text-[#524e5e]">{item.label}</p>
             <p className="mt-2 text-2xl font-bold text-[#14111d] tabular">{item.value}</p>
             <p className="mt-1 text-[11px] text-[#6d6978]">{item.note}</p>
@@ -70,8 +70,8 @@ async function AdminDashboardContent() {
         ))}
       </section>
 
-      <section aria-labelledby="terbaru-admin" className="rounded-xl border border-[#e4e1d8] bg-white">
-        <div className="flex items-center justify-between border-b border-[#e4e1d8] px-5 py-4">
+      <section aria-labelledby="terbaru-admin" className="rounded-xl border border-[#d5dbe5] bg-white">
+        <div className="flex items-center justify-between border-b border-[#d5dbe5] px-5 py-4">
           <h2 id="terbaru-admin" className="text-base font-bold text-[#14111d]">
             Event Terbaru Ditambahkan
           </h2>
@@ -91,7 +91,7 @@ async function AdminDashboardContent() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#e4e1d8] bg-[#faf9f6] text-xs font-semibold text-[#524e5e]">
+              <thead className="border-b border-[#d5dbe5] bg-[#eef1f6] text-xs font-semibold text-[#524e5e]">
                 <tr>
                   <th className="px-5 py-3">Judul Event</th>
                   <th className="px-5 py-3">Status</th>
@@ -102,14 +102,14 @@ async function AdminDashboardContent() {
               </thead>
               <tbody className="divide-y divide-[#efede6]">
                 {stats.latest.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-[#faf9f6]">
+                  <tr key={ev.id} className="hover:bg-[#eef1f6]">
                     <td className="px-5 py-3.5 font-medium text-[#14111d]">{ev.title}</td>
                     <td className="px-5 py-3.5">
                       <span
                         className={`inline-flex rounded-md px-2 py-0.5 text-xs font-semibold ${
                           ev.status === "PUBLISHED"
                             ? "bg-[#eef7f1] text-[#146c43]"
-                            : "bg-[#f2f0ea] text-[#524e5e]"
+                            : "bg-[#e4e9f1] text-[#524e5e]"
                         }`}
                       >
                         {ev.status}
@@ -117,15 +117,7 @@ async function AdminDashboardContent() {
                     </td>
                     <td className="px-5 py-3.5 tabular">{formatPrice(ev)}</td>
                     <td className="px-5 py-3.5 text-[#524e5e] tabular">{formatShortDate(ev.startAt)}</td>
-                    <td className="px-5 py-3.5 text-right space-x-3">
-                      {ev.status === "PUBLISHED" && (
-                        <Link
-                          href={`/events/${ev.slug}`}
-                          className="text-xs font-medium text-[#524e5e] hover:text-[#14111d]"
-                        >
-                          Lihat
-                        </Link>
-                      )}
+                    <td className="px-5 py-3.5 text-right">
                       <Link
                         href={`/admin/events/${ev.id}/edit`}
                         className="text-xs font-semibold text-[#d94e16] hover:text-[#bd400e]"
@@ -146,7 +138,7 @@ async function AdminDashboardContent() {
 
 export default function AdminDashboardPage() {
   return (
-    <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[#eae7de]" />}>
+    <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-[#dde3ec]" />}>
       <AdminDashboardContent />
     </Suspense>
   );

@@ -89,8 +89,8 @@ export function SelectMenu({
 
   const surfaceClass =
     tone === "subtle"
-      ? "bg-[#faf9f6] hover:bg-white border-[#cbc6b9]"
-      : "bg-white hover:border-[#9e9788] border-[#cbc6b9]";
+      ? "bg-[#eef1f6] hover:bg-white border-[#b9c2d0]"
+      : "bg-white hover:border-[#9e9788] border-[#b9c2d0]";
 
   return (
     <div ref={rootRef} className="relative w-full" onKeyDown={handleKeyDown}>
@@ -141,7 +141,7 @@ export function SelectMenu({
                   isSelected
                     ? "bg-[#14111d] font-semibold text-white"
                     : isHighlighted
-                    ? "bg-[#f2f0ea] text-[#14111d]"
+                    ? "bg-[#e4e9f1] text-[#14111d]"
                     : "text-[#2c2838]"
                 }`}
               >

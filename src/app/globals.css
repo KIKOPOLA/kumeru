@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #faf9f6;
+  --bg: #e8edf4;
   --surface: #ffffff;
-  --surface-muted: #f2f0ea;
-  --ink: #14111d;
-  --ink-muted: #524e5e;
-  --border: #e4e1d8;
-  --border-strong: #cbc6b9;
+  --surface-muted: #dfe6f0;
+  --ink: #121521;
+  --ink-muted: #4b5568;
+  --border: #cfd7e3;
+  --border-strong: #b4bfd0;
   --brand: #d94e16;
   --brand-hover: #bd400e;
   --indigo: #4d29cc;
-  --obsidian: #120b20;
+  --obsidian: #161229;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -26,7 +26,7 @@ html {
   background-color: var(--bg);
   color: var(--ink);
   text-rendering: optimizeLegibility;
-  scrollbar-color: #cbc6b9 transparent;
+  scrollbar-color: #b4bfd0 transparent;
   scrollbar-width: thin;
 }
 
@@ -55,7 +55,7 @@ textarea:disabled {
 
 ::selection {
   background-color: #fde3d5;
-  color: #14111d;
+  color: #121521;
 }
 
 :focus-visible {
@@ -63,20 +63,42 @@ textarea:disabled {
   outline-offset: 2px;
 }
 
-/* Tactile button & input primitives */
+/* Tactile button & link primitives */
 .btn-tactile,
+.btn-press,
 button:not(:disabled) {
   transition:
-    background-color 150ms var(--ease-out-expo),
-    border-color 150ms var(--ease-out-expo),
-    color 150ms var(--ease-out-expo),
-    transform 110ms var(--ease-out-expo),
-    box-shadow 150ms var(--ease-out-expo);
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    transform 160ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.btn-press:hover:not(:disabled),
+button:not(:disabled):hover {
+  transform: translateY(-1px);
 }
 
 button:not(:disabled):active,
 .btn-press:active {
-  transform: scale(0.982) translateY(0.5px);
+  transform: scale(0.975) translateY(0.5px);
+}
+
+/* Smooth page content entrance */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: page-enter 220ms var(--ease-out-expo);
 }
 
 .input-field {
@@ -90,13 +112,13 @@ button:not(:disabled):active,
 }
 
 .input-field:hover:not(:disabled):not(:focus) {
-  border-color: #9e9788;
+  border-color: #8f9cb0;
 }
 
 .input-field:focus {
   border-color: var(--ink);
   background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(217, 78, 22, 0.13);
+  box-shadow: 0 0 0 3px rgba(217, 78, 22, 0.14);
   outline: none;
 }
 
@@ -133,20 +155,43 @@ dialog[open] {
 }
 
 dialog::backdrop {
-  background: rgba(18, 11, 32, 0.52);
+  background: rgba(18, 21, 33, 0.54);
   backdrop-filter: blur(2px);
 }
 
 /* Child-carried card hover prevents pointer edge flicker */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-card-shell {
+  animation: card-enter 260ms var(--ease-out-expo) both;
+}
+
+.event-card-shell:nth-child(2) { animation-delay: 35ms; }
+.event-card-shell:nth-child(3) { animation-delay: 70ms; }
+.event-card-shell:nth-child(4) { animation-delay: 105ms; }
+.event-card-shell:nth-child(5) { animation-delay: 140ms; }
+.event-card-shell:nth-child(6) { animation-delay: 175ms; }
+
 .event-card-shell .event-card-surface {
   transition:
     transform 220ms var(--ease-out-expo),
-    border-color 180ms var(--ease-out-expo);
+    border-color 180ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo);
 }
 
 .event-card-shell:hover .event-card-surface {
-  transform: translateY(-2px);
-  border-color: #14111d;
+  transform: translateY(-3px);
+  border-color: #121521;
+  box-shadow: 0 12px 24px -10px rgba(18, 21, 33, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,10 +199,13 @@ dialog::backdrop {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
   .event-card-shell:hover .event-card-surface,
-  button:not(:disabled):active {
+  button:not(:disabled):active,
+  .btn-press:hover:not(:disabled),
+  button:not(:disabled):hover {
     transform: none;
   }
 }

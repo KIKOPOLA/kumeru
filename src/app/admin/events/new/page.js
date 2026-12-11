@@ -38,7 +38,7 @@ export default function NewEventPage() {
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#14111d]">Buat Event Baru</h1>
       </div>
 
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[#eae7de]" />}>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[#dde3ec]" />}>
         <NewEventContent />
       </Suspense>
     </div>

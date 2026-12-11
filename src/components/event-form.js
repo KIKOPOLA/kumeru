@@ -77,7 +77,7 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-xl border border-[#e4e1d8] bg-white p-6 lg:col-span-8">
+        <div className="space-y-5 rounded-xl border border-[#d5dbe5] bg-white p-6 lg:col-span-8">
           <div>
             <label htmlFor="ev-title" className="block text-sm font-medium text-[#14111d]">
               Judul Event <span className="text-[#c62828]">*</span>
@@ -124,12 +124,21 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
                   id="ev-category"
                   labelId="ev-category-label"
                   name="categoryId"
-                  placeholder="Pilih kategori..."
+                  placeholder={categories.length === 0 ? "Belum ada kategori" : "Pilih kategori..."}
                   value={categoryId}
                   options={categoryOptions}
                   onChange={setCategoryId}
                 />
               </div>
+              {categories.length === 0 && (
+                <p className="mt-1 text-xs text-[#d94e16]">
+                  Buat kategori dulu di{" "}
+                  <Link href="/admin/categories" className="font-semibold underline">
+                    Kelola Kategori
+                  </Link>
+                  .
+                </p>
+              )}
               {err.categoryId && <p className="mt-1 text-xs text-[#c62828]">{err.categoryId}</p>}
             </div>
 
@@ -278,7 +287,7 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
         </div>
 
         <div className="space-y-5 lg:col-span-4">
-          <div className="rounded-xl border border-[#e4e1d8] bg-white p-6 space-y-4">
+          <div className="rounded-xl border border-[#d5dbe5] bg-white p-6 space-y-4">
             <h2 className="text-base font-bold text-[#14111d]">Biaya & Status</h2>
 
             <div>
@@ -337,7 +346,7 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e4e1d8] bg-white p-6 space-y-4">
+          <div className="rounded-xl border border-[#d5dbe5] bg-white p-6 space-y-4">
             <div>
               <h2 className="text-base font-bold text-[#14111d]">Poster Event (4:5)</h2>
               <p className="mt-0.5 text-xs text-[#524e5e]">
@@ -346,7 +355,7 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
             </div>
 
             {previewUrl && (
-              <div className="overflow-hidden rounded-lg border border-[#e4e1d8] bg-[#120b20]">
+              <div className="overflow-hidden rounded-lg border border-[#d5dbe5] bg-[#120b20]">
                 <Image
                   src={previewUrl}
                   alt="Pratinjau poster"
@@ -360,7 +369,7 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
 
             <label
               htmlFor="ev-poster"
-              className="btn-press flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#cbc6b9] bg-[#faf9f6] px-4 py-3 text-sm font-medium text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#f2f0ea]"
+              className="btn-press flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#b9c2d0] bg-[#eef1f6] px-4 py-3 text-sm font-medium text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#e4e9f1]"
             >
               <Upload className="h-4 w-4 text-[#524e5e]" aria-hidden="true" />
               <span>{mode === "edit" ? "Ganti Poster (Opsional)" : "Pilih File Poster"}</span>
@@ -389,7 +398,7 @@ export function EventForm({ mode = "create", categories = [], initialValues = {}
             </button>
             <Link
               href="/admin/events"
-              className="btn-press inline-flex h-11 items-center rounded-lg border border-[#cbc6b9] bg-white px-4 text-sm font-medium text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#f2f0ea]"
+              className="btn-press inline-flex h-11 items-center rounded-lg border border-[#b9c2d0] bg-white px-4 text-sm font-medium text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#e4e9f1]"
             >
               Batal
             </Link>

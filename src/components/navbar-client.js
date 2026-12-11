@@ -42,7 +42,7 @@ export function NavbarUserSlot({ user }) {
           <>
             <Link
               href="/bookmarks"
-              className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#dbd6c9] bg-white px-3 text-sm font-medium text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#f2f0ea]"
+              className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#dbd6c9] bg-white px-3 text-sm font-medium text-[#14111d] transition-colors hover:border-[#9e9788] hover:bg-[#e4e9f1]"
             >
               <Bookmark className="h-3.5 w-3.5 text-[#d94e16]" aria-hidden="true" />
               Bookmark
@@ -103,7 +103,7 @@ export function NavbarUserSlot({ user }) {
                       href="/dashboard"
                       role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#f2f0ea]"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#e4e9f1]"
                     >
                       <LayoutDashboard className="h-4 w-4 text-[#524e5e]" aria-hidden="true" />
                       Dashboard Saya
@@ -112,7 +112,7 @@ export function NavbarUserSlot({ user }) {
                       href="/bookmarks"
                       role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#f2f0ea]"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#e4e9f1]"
                     >
                       <Bookmark className="h-4 w-4 text-[#524e5e]" aria-hidden="true" />
                       Bookmark Saya
@@ -121,7 +121,7 @@ export function NavbarUserSlot({ user }) {
                       href="/profile"
                       role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#f2f0ea]"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#e4e9f1]"
                     >
                       <Settings className="h-4 w-4 text-[#524e5e]" aria-hidden="true" />
                       Pengaturan Profil
@@ -146,7 +146,7 @@ export function NavbarUserSlot({ user }) {
           <>
             <Link
               href="/login"
-              className="btn-press inline-flex h-9 items-center rounded-lg px-3.5 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#f2f0ea]"
+              className="btn-press inline-flex h-9 items-center rounded-lg px-3.5 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#e4e9f1]"
             >
               Masuk
             </Link>
@@ -165,25 +165,25 @@ export function NavbarUserSlot({ user }) {
         aria-expanded={mobileOpen}
         aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#cbc6b9] bg-white text-[#14111d] hover:bg-[#f2f0ea] md:hidden"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#b9c2d0] bg-white text-[#14111d] hover:bg-[#e4e9f1] md:hidden"
       >
         {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
       </button>
 
       {mobileOpen && (
-        <div className="animate-popover absolute left-0 right-0 top-16 border-b border-[#e4e1d8] bg-white px-4 py-4 shadow-[0_14px_28px_-8px_rgba(20,17,29,0.12)] md:hidden">
+        <div className="animate-popover absolute left-0 right-0 top-16 border-b border-[#d5dbe5] bg-white px-4 py-4 shadow-[0_14px_28px_-8px_rgba(20,17,29,0.12)] md:hidden">
           <div className="flex flex-col gap-1">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
             >
               Beranda
             </Link>
             <Link
               href="/events"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
             >
               Jelajahi Event
             </Link>
@@ -192,7 +192,7 @@ export function NavbarUserSlot({ user }) {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+                  className="inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
                 >
                   <LayoutDashboard className="h-4 w-4 text-[#524e5e]" />
                   Dashboard ({user.name})
@@ -200,7 +200,7 @@ export function NavbarUserSlot({ user }) {
                 <Link
                   href="/bookmarks"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+                  className="inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
                 >
                   <Bookmark className="h-4 w-4 text-[#524e5e]" />
                   Bookmark Saya
@@ -208,7 +208,7 @@ export function NavbarUserSlot({ user }) {
                 <Link
                   href="/profile"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+                  className="inline-flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
                 >
                   <Settings className="h-4 w-4 text-[#524e5e]" />
                   Pengaturan Profil
@@ -223,7 +223,7 @@ export function NavbarUserSlot({ user }) {
                     Panel Admin
                   </Link>
                 )}
-                <form action={logoutAction} className="mt-2 border-t border-[#e4e1d8] pt-2">
+                <form action={logoutAction} className="mt-2 border-t border-[#d5dbe5] pt-2">
                   <button
                     type="submit"
                     className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#c62828] hover:bg-[#fff2f2]"
@@ -234,11 +234,11 @@ export function NavbarUserSlot({ user }) {
                 </form>
               </>
             ) : (
-              <div className="mt-2 flex items-center gap-2 border-t border-[#e4e1d8] pt-3">
+              <div className="mt-2 flex items-center gap-2 border-t border-[#d5dbe5] pt-3">
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 rounded-lg border border-[#cbc6b9] py-2 text-center text-sm font-medium text-[#14111d]"
+                  className="flex-1 rounded-lg border border-[#b9c2d0] py-2 text-center text-sm font-medium text-[#14111d]"
                 >
                   Masuk
                 </Link>

@@ -7,7 +7,6 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   experimental: {
     agentFeedback: true,
-    ...(process.platform === "win32" ? { turbopackPluginRuntimeStrategy: "forceWorkerThreads" } : {}),
   },
   cacheComponents: true,
   partialPrefetching: true,

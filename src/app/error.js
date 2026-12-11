@@ -22,7 +22,7 @@ export default function GlobalError({ reset }) {
         </button>
         <Link
           href="/"
-          className="inline-flex h-10 items-center rounded-lg border border-[#cbc6b9] bg-white px-4 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+          className="inline-flex h-10 items-center rounded-lg border border-[#b9c2d0] bg-white px-4 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
         >
           Ke Beranda
         </Link>

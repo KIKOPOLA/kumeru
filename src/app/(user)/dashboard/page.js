@@ -45,7 +45,7 @@ async function UserDashboardContent({ searchParamsPromise }) {
       )}
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#e4e1d8] bg-white p-5 md:col-span-2">
+        <div className="rounded-xl border border-[#d5dbe5] bg-white p-5 md:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-xl font-bold text-[#14111d]">{user.name}</h1>
@@ -57,7 +57,7 @@ async function UserDashboardContent({ searchParamsPromise }) {
             </div>
             <Link
               href="/profile"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#cbc6b9] bg-white px-3.5 text-sm font-medium text-[#14111d] hover:bg-[#f2f0ea]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#b9c2d0] bg-white px-3.5 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
             >
               <Settings className="h-3.5 w-3.5" aria-hidden="true" />
               Edit Profil
@@ -65,7 +65,7 @@ async function UserDashboardContent({ searchParamsPromise }) {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#e4e1d8] bg-white p-5">
+        <div className="flex flex-col justify-between rounded-xl border border-[#d5dbe5] bg-white p-5">
           <div className="flex items-center justify-between text-sm text-[#524e5e]">
             <span>Event Tersimpan</span>
             <Bookmark className="h-4 w-4 text-[#d94e16]" aria-hidden="true" />
@@ -94,7 +94,7 @@ async function UserDashboardContent({ searchParamsPromise }) {
         </div>
 
         {bookmarks.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-[#e4e1d8] bg-white p-8 text-center">
+          <div className="mt-4 rounded-xl border border-[#d5dbe5] bg-white p-8 text-center">
             <p className="text-base font-semibold text-[#14111d]">Belum ada event yang disimpan</p>
             <p className="mt-1 text-sm text-[#524e5e]">
               Simpan event menarik agar jadwal dan tautan pendaftarannya mudah ditemukan kembali.

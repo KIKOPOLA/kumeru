@@ -12,6 +12,9 @@
 - **Testing & Dokumentasi:** 16 pengujian otomatis Vitest (`tests/*.test.js`) serta `README.md` dan 11 dokumen teknis di `docs/`.
 
 ### Fixed
+- **Alur Login/Register & Isolasi Admin:** Pengguna (`USER`) yang baru masuk atau mendaftar diarahkan langsung ke Beranda (`/`), sedangkan akun `ADMIN` diisolasi khusus di `/admin/*`.
+- **Modal Pendaftaran & Demo Link UX:** Menambahkan `RegistrationButton` dengan modal interaktif detail pendaftaran serta proteksi agar URL contoh (`example.org`) tidak membuka halaman mati eksternal dan menyediakan salin ringkasan jadwal event.
+- **Palet Warna & Micro-Interactions:** Memperbarui latar belakang ke *Nordic slate mist* (`#e8edf4`) dengan kartu `#ffffff` dan border `#cfd7e3`, menambahkan segmented filter pill animasi geser di `/events`, toggle tampilkan/sembunyikan password di form auth, serta animasi *sliding active pill* dan *card-enter*.
 - **UI & Interaksi:** Mengganti seluruh `<select>` bawaan browser dengan komponen kustom aksesibel `SelectMenu` (animasi popover, navigasi keyboard, filter instan via `useTransition`), menu akun dropdown di `Navbar`, indikator menu aktif, serta perbaikan `cursor: pointer` dan feedback tekan tombol pada Tailwind CSS v4.
 - **DOM Hydration, DevTools, & Metadata Next.js 16:** Memindahkan `<ConfirmDialog>` ke dalam `<td>` pada tabel `/admin/events` (mencegah error `<dialog>` di dalam `<tbody>`), menambahkan `DynamicMetadataMarker` (`await connection()`) pada `/events/[slug]`, melengkapi atribut `id`/`name`/`autoComplete` serta `aria-labelledby`, dan memperbaiki double-encoding `%2520` pada path logo.
 - **Hardening Keamanan API & Upload:** Menambahkan `assertSameOrigin` (anti-CSRF) pada seluruh mutasi REST `/api/*`, rotasi sesi saat login, regex ketat path poster JSON, serta pembersihan file poster otomatis bila validasi/penyimpanan DB gagal.

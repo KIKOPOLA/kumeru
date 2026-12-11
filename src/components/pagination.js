@@ -24,7 +24,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }) {
   }
 
   return (
-    <nav aria-label="Navigasi halaman" className="mt-10 flex items-center justify-between gap-3 border-t border-[#e4e1d8] pt-6">
+    <nav aria-label="Navigasi halaman" className="mt-10 flex items-center justify-between gap-3 border-t border-[#d5dbe5] pt-6">
       <p className="text-sm text-[#524e5e] tabular">
         Halaman <span className="font-semibold text-[#14111d]">{page}</span> dari{" "}
         <span className="font-semibold text-[#14111d]">{totalPages}</span>
@@ -33,13 +33,13 @@ export function Pagination({ basePath, searchParams, page, totalPages }) {
         {page > 1 ? (
           <Link
             href={buildHref(basePath, searchParams, page - 1)}
-            className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#cbc6b9] bg-white px-3 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#f2f0ea]"
+            className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#b9c2d0] bg-white px-3 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#e4e9f1]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             Sebelumnya
           </Link>
         ) : (
-          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e4e1d8] bg-[#f2f0ea] px-3 text-sm font-medium text-[#8b8696]">
+          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#d5dbe5] bg-[#e4e9f1] px-3 text-sm font-medium text-[#8b8696]">
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             Sebelumnya
           </span>
@@ -59,7 +59,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }) {
                 className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2.5 text-sm font-medium tabular transition-colors ${
                   item === page
                     ? "bg-[#14111d] text-white"
-                    : "border border-[#e4e1d8] bg-white text-[#14111d] hover:bg-[#f2f0ea]"
+                    : "border border-[#d5dbe5] bg-white text-[#14111d] hover:bg-[#e4e9f1]"
                 }`}
               >
                 {item}
@@ -71,13 +71,13 @@ export function Pagination({ basePath, searchParams, page, totalPages }) {
         {page < totalPages ? (
           <Link
             href={buildHref(basePath, searchParams, page + 1)}
-            className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#cbc6b9] bg-white px-3 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#f2f0ea]"
+            className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#b9c2d0] bg-white px-3 text-sm font-medium text-[#14111d] transition-colors hover:bg-[#e4e9f1]"
           >
             Berikutnya
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         ) : (
-          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e4e1d8] bg-[#f2f0ea] px-3 text-sm font-medium text-[#8b8696]">
+          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#d5dbe5] bg-[#e4e9f1] px-3 text-sm font-medium text-[#8b8696]">
             Berikutnya
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </span>

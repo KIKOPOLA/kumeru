@@ -74,7 +74,7 @@ export default function EditEventPage({ params }) {
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#14111d]">Edit Event</h1>
       </div>
 
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[#eae7de]" />}>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[#dde3ec]" />}>
         <EditEventContent paramsPromise={params} />
       </Suspense>
     </div>

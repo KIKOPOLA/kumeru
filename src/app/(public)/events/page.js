@@ -51,7 +51,7 @@ async function ExploreContent({ searchParamsPromise }) {
       </div>
 
       {result.events.length === 0 ? (
-        <div className="rounded-xl border border-[#e4e1d8] bg-white p-10 text-center">
+        <div className="rounded-xl border border-[#d5dbe5] bg-white p-10 text-center">
           <h2 className="text-base font-semibold text-[#14111d]">
             Tidak ada event yang cocok dengan pencarianmu
           </h2>

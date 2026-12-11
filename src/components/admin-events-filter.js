@@ -58,7 +58,7 @@ export function AdminEventsFilter({ initialQ = "", initialStatus = "" }) {
               setQ("");
               pushQuery("", status);
             }}
-            className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#6d6978] hover:bg-[#f2f0ea] hover:text-[#14111d]"
+            className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#6d6978] hover:bg-[#e4e9f1] hover:text-[#14111d]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -95,7 +95,7 @@ export function AdminEventsFilter({ initialQ = "", initialStatus = "" }) {
             setStatus("");
             pushQuery("", "");
           }}
-          className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#cbc6b9] bg-white px-3 text-sm font-medium text-[#524e5e] hover:border-[#9e9788] hover:bg-[#f2f0ea] hover:text-[#14111d]"
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#b9c2d0] bg-white px-3 text-sm font-medium text-[#524e5e] hover:border-[#9e9788] hover:bg-[#e4e9f1] hover:text-[#14111d]"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
           Reset

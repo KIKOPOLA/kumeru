@@ -129,7 +129,7 @@ export const eventQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(10_000).catch(1).default(1),
 });
 
-export function safeRedirect(nextPath, fallback = "/dashboard") {
+export function safeRedirect(nextPath, fallback = "/") {
   if (
     typeof nextPath === "string" &&
     nextPath.startsWith("/") &&

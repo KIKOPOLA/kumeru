@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, ArrowUpRight, Building2, Calendar, Clock, MapPin, Tag } from "lucide-react";
+import { ArrowLeft, Building2, Calendar, Clock, MapPin, Tag } from "lucide-react";
 import { getOptionalUser } from "@/lib/auth";
 import { isDatabaseUnavailable } from "@/lib/db";
 import { isBookmarked } from "@/services/bookmark-service";
@@ -12,11 +12,12 @@ import { EVENT_STATUS_LABEL, formatDateRange, formatPrice, formatTimeRange, getE
 import { BookmarkButton } from "@/components/bookmark-button";
 import { DbUnavailableNotice } from "@/components/db-notice";
 import { EventCard } from "@/components/event-card";
+import { RegistrationButton } from "@/components/registration-button";
 
 const STATUS_STYLE = {
   UPCOMING: "bg-[#eef7f1] text-[#146c43] border-[#c4e3cf]",
   ONGOING: "bg-[#fff4ed] text-[#bd400e] border-[#f4cdb6]",
-  ENDED: "bg-[#f2f0ea] text-[#524e5e] border-[#dbd7cc]",
+  ENDED: "bg-[#e4e9f1] text-[#524e5e] border-[#dbd7cc]",
 };
 
 export async function generateMetadata({ params }) {
@@ -62,13 +63,16 @@ async function EventDetailContent({ paramsPromise }) {
   const status = getEventStatus(event);
   const isEnded = status === "ENDED";
   const isFree = event.type === "FREE" || !event.price;
+  const priceLabel = formatPrice(event);
+  const dateLabel = formatDateRange(event);
+  const timeLabel = formatTimeRange(event);
   const paragraphs = event.description.split(/\n{2,}/).filter(Boolean);
 
   return (
     <div className="space-y-12">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-5">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#e4e1d8] bg-[#120b20]">
+        <div className="lg:col-span-5 lg:sticky lg:top-24">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#cfd7e3] bg-[#120b20]">
             <Image
               src={event.poster}
               alt={`Poster ${event.title}`}
@@ -105,7 +109,7 @@ async function EventDetailContent({ paramsPromise }) {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#e4e1d8] bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-[#d5dbe5] bg-white p-5 space-y-4">
             <div className="flex items-baseline justify-between border-b border-[#efede6] pb-4">
               <span className="text-sm text-[#524e5e]">Biaya Pendaftaran</span>
               <span
@@ -153,19 +157,19 @@ async function EventDetailContent({ paramsPromise }) {
 
             <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
               {isEnded ? (
-                <span className="inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-[#dbd7cc] bg-[#f2f0ea] px-5 text-sm font-semibold text-[#524e5e]">
+                <span className="inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-[#cfd7e3] bg-[#e4e9f1] px-5 text-sm font-semibold text-[#4b5568]">
                   Event Sudah Berakhir (Ended)
                 </span>
               ) : (
-                <a
-                  href={event.registrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#d94e16] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#bd400e]"
-                >
-                  Daftar di Situs Penyelenggara
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                <RegistrationButton
+                  title={event.title}
+                  organizer={event.organizer}
+                  location={event.location}
+                  dateLabel={dateLabel}
+                  timeLabel={timeLabel}
+                  priceLabel={priceLabel}
+                  registrationUrl={event.registrationUrl}
+                />
               )}
 
               <BookmarkButton
@@ -181,7 +185,7 @@ async function EventDetailContent({ paramsPromise }) {
             </p>
           </div>
 
-          <section aria-labelledby="deskripsi-heading" className="rounded-xl border border-[#e4e1d8] bg-white p-6">
+          <section aria-labelledby="deskripsi-heading" className="rounded-xl border border-[#d5dbe5] bg-white p-6">
             <h2 id="deskripsi-heading" className="text-lg font-bold text-[#14111d]">
               Tentang Event Ini
             </h2>
@@ -197,7 +201,7 @@ async function EventDetailContent({ paramsPromise }) {
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="terkait-heading" className="border-t border-[#e4e1d8] pt-10">
+        <section aria-labelledby="terkait-heading" className="border-t border-[#d5dbe5] pt-10">
           <h2 id="terkait-heading" className="text-xl font-bold tracking-tight text-[#14111d]">
             Event serupa di kategori {event.category.name}
           </h2>
@@ -215,12 +219,12 @@ async function EventDetailContent({ paramsPromise }) {
 function DetailSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-      <div className="aspect-[4/5] animate-pulse rounded-xl bg-[#eae7de] lg:col-span-5" />
+      <div className="aspect-[4/5] animate-pulse rounded-xl bg-[#dde3ec] lg:col-span-5" />
       <div className="space-y-4 lg:col-span-7">
-        <div className="h-6 w-28 animate-pulse rounded bg-[#eae7de]" />
-        <div className="h-9 w-3/4 animate-pulse rounded bg-[#eae7de]" />
-        <div className="h-20 w-full animate-pulse rounded bg-[#eae7de]" />
-        <div className="h-56 w-full animate-pulse rounded-xl bg-[#eae7de]" />
+        <div className="h-6 w-28 animate-pulse rounded bg-[#dde3ec]" />
+        <div className="h-9 w-3/4 animate-pulse rounded bg-[#dde3ec]" />
+        <div className="h-20 w-full animate-pulse rounded bg-[#dde3ec]" />
+        <div className="h-56 w-full animate-pulse rounded-xl bg-[#dde3ec]" />
       </div>
     </div>
   );
