@@ -31,7 +31,7 @@ async function ExploreContent({ searchParamsPromise }) {
     if (isDatabaseUnavailable(error)) {
       return (
         <div className="space-y-6">
-          <EventFilters key={JSON.stringify(query)} categories={[]} query={query} />
+          <EventFilters categories={[]} query={query} />
           <DbUnavailableNotice />
         </div>
       );
@@ -41,7 +41,7 @@ async function ExploreContent({ searchParamsPromise }) {
 
   return (
     <div className="space-y-6">
-      <EventFilters key={JSON.stringify(query)} categories={categories} query={query} />
+      <EventFilters categories={categories} query={query} />
 
       <div className="flex items-center justify-between text-sm text-[#524e5e]">
         <p className="tabular">

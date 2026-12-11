@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
@@ -26,28 +26,45 @@ const SORT_OPTIONS = [
   { value: "soonest", label: "Waktu Terdekat" },
 ];
 
+const SEG_TRANSITION =
+  "transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease";
+
 export function EventFilters({ categories = [], query = {} }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
+  const queryKey = `${query.q ?? ""}|${query.category ?? ""}|${query.type ?? ""}|${query.date ?? ""}|${query.sort ?? "newest"}`;
+  const [prevQueryKey, setPrevQueryKey] = useState(queryKey);
   const [q, setQ] = useState(query.q ?? "");
   const [category, setCategory] = useState(query.category ?? "");
   const [type, setType] = useState(query.type ?? "");
   const [date, setDate] = useState(query.date ?? "");
   const [sort, setSort] = useState(query.sort ?? "newest");
 
+  if (queryKey !== prevQueryKey) {
+    setPrevQueryKey(queryKey);
+    setQ(query.q ?? "");
+    setCategory(query.category ?? "");
+    setType(query.type ?? "");
+    setDate(query.date ?? "");
+    setSort(query.sort ?? "newest");
+  }
+
   const segRef = useRef(null);
-  const [segPill, setSegPill] = useState({ x: 0, w: 0, visible: false });
+  const segPillRef = useRef(null);
 
   const updateSegPill = useCallback(() => {
     const container = segRef.current;
-    if (!container) return;
+    const pillEl = segPillRef.current;
+    if (!container || !pillEl) return;
     const active = container.querySelector('[data-active="true"]');
     if (!active) return;
-    setSegPill({ x: active.offsetLeft, w: active.offsetWidth, visible: true });
+    pillEl.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+    pillEl.style.width = `${active.offsetWidth}px`;
+    pillEl.style.opacity = "1";
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     updateSegPill();
   }, [type, updateSegPill]);
 
@@ -175,13 +192,10 @@ export function EventFilters({ categories = [], query = {} }) {
           className="relative inline-flex items-center rounded-lg border border-[#cfd7e3] bg-[#eef1f6] p-1"
         >
           <span
+            ref={segPillRef}
             aria-hidden="true"
-            style={{
-              transform: `translate3d(${segPill.x}px, 0, 0)`,
-              width: `${segPill.w}px`,
-              opacity: segPill.visible ? 1 : 0,
-            }}
-            className="pointer-events-none absolute bottom-1 left-0 top-1 z-0 rounded-md bg-[#121521] shadow-xs transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{ opacity: 0, transition: SEG_TRANSITION }}
+            className="pointer-events-none absolute bottom-1 left-0 top-1 z-0 rounded-md bg-[#121521] shadow-xs"
           />
           {TYPE_TABS.map((tab) => {
             const active = type === tab.value;

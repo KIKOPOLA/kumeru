@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
@@ -23,6 +23,9 @@ const ICONS = {
   settings: Settings,
 };
 
+const PILL_TRANSITION =
+  "transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), height 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease";
+
 export function SlidingNav({
   items,
   isItemActive,
@@ -31,61 +34,64 @@ export function SlidingNav({
   itemClassName = "px-3 py-2",
 }) {
   const pathname = usePathname();
+  const routeKey = `${pathname}|${dependencyKey}`;
   const containerRef = useRef(null);
-  const [pill, setPill] = useState({ x: 0, y: 0, w: 0, h: 0, visible: false });
+  const pillRef = useRef(null);
+  const [pending, setPending] = useState(null);
 
-  const updatePill = useCallback(() => {
+  const activePendingHref = pending && pending.routeKey === routeKey ? pending.href : null;
+
+  const measureActive = useCallback(() => {
     const container = containerRef.current;
-    if (!container) return;
+    const pillEl = pillRef.current;
+    if (!container || !pillEl) return;
     const activeEl = container.querySelector('[data-active="true"]');
     if (!activeEl) {
-      setPill((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      pillEl.style.opacity = "0";
       return;
     }
-    setPill({
-      x: activeEl.offsetLeft,
-      y: activeEl.offsetTop,
-      w: activeEl.offsetWidth,
-      h: activeEl.offsetHeight,
-      visible: true,
-    });
+    pillEl.style.transform = `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`;
+    pillEl.style.width = `${activeEl.offsetWidth}px`;
+    pillEl.style.height = `${activeEl.offsetHeight}px`;
+    pillEl.style.opacity = "1";
   }, []);
 
+  useLayoutEffect(() => {
+    measureActive();
+  }, [routeKey, activePendingHref, measureActive]);
+
   useEffect(() => {
-    updatePill();
     const container = containerRef.current;
     if (!container || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(updatePill);
+    const ro = new ResizeObserver(measureActive);
     ro.observe(container);
     return () => ro.disconnect();
-  }, [pathname, dependencyKey, updatePill]);
+  }, [measureActive]);
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       <span
+        ref={pillRef}
         aria-hidden="true"
-        style={{
-          transform: `translate3d(${pill.x}px, ${pill.y}px, 0)`,
-          width: `${pill.w}px`,
-          height: `${pill.h}px`,
-          opacity: pill.visible ? 1 : 0,
-        }}
-        className="pointer-events-none absolute left-0 top-0 z-0 rounded-lg bg-[#14111d] shadow-xs transition-[transform,width,height,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ opacity: 0, transition: PILL_TRANSITION }}
+        className="pointer-events-none absolute left-0 top-0 z-0 rounded-lg bg-[#14111d] shadow-xs"
       />
       {items.map((item) => {
-        const active = isItemActive
+        const routeActive = isItemActive
           ? isItemActive(item, pathname)
           : item.exact
           ? pathname === item.href
           : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const active = activePendingHref ? activePendingHref === item.href : routeActive;
         const Icon = item.icon ? ICONS[item.icon] : null;
         return (
           <Link
             key={item.href}
             href={item.href}
             data-active={active ? "true" : "false"}
-            aria-current={active ? "page" : undefined}
-            className={`relative z-10 inline-flex shrink-0 items-center gap-2 rounded-lg text-sm font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${itemClassName} ${
+            aria-current={routeActive ? "page" : undefined}
+            onClick={() => setPending({ href: item.href, routeKey })}
+            className={`relative z-10 inline-flex shrink-0 items-center gap-2 rounded-lg text-sm font-medium transition-colors duration-200 active:scale-[0.97] ${itemClassName} ${
               active
                 ? "text-white [&_svg]:text-[#ff8f63]"
                 : "text-[#4b5568] hover:bg-[#e4e9f1]/70 hover:text-[#121521] [&_svg]:text-[#4b5568]"
