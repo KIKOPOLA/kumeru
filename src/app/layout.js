@@ -30,6 +30,7 @@ export default function RootLayout({ children }) {
         {children}
         <Toaster
           position="bottom-right"
+          offset={{ bottom: 80, right: 20 }}
           toastOptions={{
             style: {
               background: "#14111d",

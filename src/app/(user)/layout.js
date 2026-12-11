@@ -4,6 +4,7 @@ import { getOptionalUser } from "@/lib/auth";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { UserWorkspaceNav } from "@/components/nav-links";
+import { WhatsAppAdminButton } from "@/components/whatsapp-admin-button";
 
 async function AdminUserGuard() {
   const user = await getOptionalUser();
@@ -27,6 +28,7 @@ export default function UserLayout({ children }) {
       </div>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
       <Footer />
+      <WhatsAppAdminButton />
     </>
   );
 }

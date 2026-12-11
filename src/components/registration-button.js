@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, Building2, Calendar, Check, Clock, Copy, ExternalLink, Info, MapPin, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -28,11 +29,23 @@ export function RegistrationButton({
   timeLabel,
   priceLabel,
   registrationUrl,
+  eventSlug,
+  isAuthenticated,
 }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef(null);
   const info = parseRegistrationInfo(registrationUrl);
+
+  function handleOpen() {
+    if (!isAuthenticated) {
+      toast("Masuk ke akunmu terlebih dahulu untuk mendaftar event.");
+      router.push(`/login?next=${encodeURIComponent(`/events/${eventSlug}`)}`);
+      return;
+    }
+    setOpen(true);
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -61,7 +74,7 @@ export function RegistrationButton({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={handleOpen}
         className="group inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#d94e16] px-5 text-sm font-semibold text-white hover:bg-[#bd400e]"
       >
         <span>{info.isDemo ? "Info & Simulasi Daftar" : "Daftar Event"}</span>

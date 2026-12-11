@@ -6,7 +6,8 @@
 | :--- | :---: | :---: | :---: |
 | Melihat beranda & katalog event `PUBLISHED` | Ya | Ya | Ya |
 | Pencarian, filter, sorting, & pagination event | Ya | Ya | Ya |
-| Melihat detail event & tautan pendaftaran eksternal | Ya | Ya | Ya |
+| Melihat detail event (`PUBLISHED`) | Ya | Ya | — (Redirect ke `/admin`) |
+| Mendaftar event (`Daftar Event` / `Info & Simulasi Daftar`) | Redirect ke Login | Ya | — |
 | Registrasi & login akun | Ya | — | — |
 | Menambah, melihat, & menghapus bookmark pribadi | Redirect ke Login | Ya | Ya |
 | Mengubah nama profil & password sendiri | Tidak | Ya | Ya |
@@ -31,6 +32,8 @@
    - Setelah login, pengguna dapat menyimpan dan menghapus bookmark miliknya sendiri secara instan dengan notifikasi toast.
 4. **Pengaturan Profil (`/profile`):**
    - Pengguna dapat memperbarui nama tampilan dan mengganti password setelah memverifikasi password lama.
+5. **Kontak WhatsApp Admin (Pojok Kanan Bawah):**
+   - Pengunjung maupun penyelenggara event pada halaman publik dan area user dapat menekan tombol melayang `WA Admin · Ajukan Event` di pojok kanan bawah untuk membuka WhatsApp (`wa.me`) ke nomor admin (`NEXT_PUBLIC_ADMIN_WHATSAPP`) dengan pesan pengajuan/konsultasi event terisi otomatis.
 
 ## 3. Alur Administrator (`ADMIN`)
 

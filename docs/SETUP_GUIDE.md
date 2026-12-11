@@ -27,6 +27,7 @@
    DB_USERNAME=postgres
    DB_PASSWORD=PASSWORD_POSTGRES_ANDA
    SESSION_SECRET="minimal-32-karakter-acak-gunakan-crypto-randomBytes"
+   NEXT_PUBLIC_ADMIN_WHATSAPP="6281234567890"
    ```
    Untuk membuat `SESSION_SECRET` acak melalui terminal:
    ```bash

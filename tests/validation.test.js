@@ -9,6 +9,7 @@ import {
   safeRedirect,
   slugify,
 } from "@/utils/validation";
+import { buildWhatsAppUrl } from "@/utils/whatsapp";
 
 const validEventInput = {
   title: "Indonesia Tech Connect 2026",
@@ -141,5 +142,15 @@ describe("Validation & Security Schemas", () => {
     expect(slugify("Music & Entertainment")).toBe("music-entertainment");
     const shortCat = parseForm(categorySchema, { name: "A" });
     expect(shortCat.errors?.name).toBeDefined();
+  });
+
+  it("formats admin WhatsApp URLs cleanly from local or international numbers", () => {
+    expect(buildWhatsAppUrl("0812-3456-7890")).toMatch(
+      /^https:\/\/wa\.me\/6281234567890\?text=/
+    );
+    expect(buildWhatsAppUrl("+62 813 9999 0000")).toMatch(
+      /^https:\/\/wa\.me\/6281399990000\?text=/
+    );
+    expect(buildWhatsAppUrl("")).toMatch(/^https:\/\/wa\.me\/6281234567890\?text=/);
   });
 });

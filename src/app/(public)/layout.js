@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getOptionalUser } from "@/lib/auth";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { WhatsAppAdminButton } from "@/components/whatsapp-admin-button";
 
 async function AdminPublicGuard() {
   const user = await getOptionalUser();
@@ -19,6 +20,7 @@ export default function PublicLayout({ children }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <WhatsAppAdminButton />
     </>
   );
 }

@@ -169,6 +169,8 @@ async function EventDetailContent({ paramsPromise }) {
                   timeLabel={timeLabel}
                   priceLabel={priceLabel}
                   registrationUrl={event.registrationUrl}
+                  eventSlug={event.slug}
+                  isAuthenticated={Boolean(user)}
                 />
               )}
 
