@@ -37,7 +37,7 @@ export function NavbarUserSlot({ user }) {
 
   return (
     <div className="flex items-center gap-2">
-      <div className="hidden md:flex items-center gap-2">
+      <div className="hidden lg:flex items-center gap-2">
         {user ? (
           <>
             <Link
@@ -165,13 +165,13 @@ export function NavbarUserSlot({ user }) {
         aria-expanded={mobileOpen}
         aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#b9c2d0] bg-white text-[#14111d] hover:bg-[#e4e9f1] md:hidden"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#b9c2d0] bg-white text-[#14111d] hover:bg-[#e4e9f1] lg:hidden"
       >
         {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
       </button>
 
       {mobileOpen && (
-        <div className="animate-popover absolute left-0 right-0 top-16 border-b border-[#d5dbe5] bg-white px-4 py-4 shadow-[0_14px_28px_-8px_rgba(20,17,29,0.12)] md:hidden">
+        <div className="animate-popover absolute left-0 right-0 top-16 border-b border-[#d5dbe5] bg-white px-4 py-4 shadow-[0_14px_28px_-8px_rgba(20,17,29,0.12)] lg:hidden">
           <div className="flex flex-col gap-1">
             <Link
               href="/"
@@ -186,6 +186,27 @@ export function NavbarUserSlot({ user }) {
               className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
             >
               Jelajahi Event
+            </Link>
+            <Link
+              href="/events?type=FREE"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
+            >
+              Event Gratis
+            </Link>
+            <Link
+              href="/events?date=upcoming"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
+            >
+              Akan Datang
+            </Link>
+            <Link
+              href="/events?type=PAID"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#14111d] hover:bg-[#e4e9f1]"
+            >
+              Berbayar
             </Link>
             {user ? (
               <>

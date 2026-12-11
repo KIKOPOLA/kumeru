@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   Bookmark,
   CalendarPlus,
@@ -23,7 +23,13 @@ const ICONS = {
   settings: Settings,
 };
 
-export function SlidingNav({ items, className = "", itemClassName = "px-3 py-2", hoverSlide = false }) {
+export function SlidingNav({
+  items,
+  isItemActive,
+  dependencyKey = "",
+  className = "",
+  itemClassName = "px-3 py-2",
+}) {
   const pathname = usePathname();
   const containerRef = useRef(null);
   const [pill, setPill] = useState({ x: 0, y: 0, w: 0, h: 0, visible: false });
@@ -52,7 +58,7 @@ export function SlidingNav({ items, className = "", itemClassName = "px-3 py-2",
     const ro = new ResizeObserver(updatePill);
     ro.observe(container);
     return () => ro.disconnect();
-  }, [pathname, updatePill]);
+  }, [pathname, dependencyKey, updatePill]);
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
@@ -67,7 +73,9 @@ export function SlidingNav({ items, className = "", itemClassName = "px-3 py-2",
         className="pointer-events-none absolute left-0 top-0 z-0 rounded-lg bg-[#14111d] shadow-xs transition-[transform,width,height,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]"
       />
       {items.map((item) => {
-        const active = item.exact
+        const active = isItemActive
+          ? isItemActive(item, pathname)
+          : item.exact
           ? pathname === item.href
           : pathname === item.href || pathname.startsWith(`${item.href}/`);
         const Icon = item.icon ? ICONS[item.icon] : null;
@@ -77,7 +85,7 @@ export function SlidingNav({ items, className = "", itemClassName = "px-3 py-2",
             href={item.href}
             data-active={active ? "true" : "false"}
             aria-current={active ? "page" : undefined}
-            className={`relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${itemClassName} ${
+            className={`relative z-10 inline-flex shrink-0 items-center gap-2 rounded-lg text-sm font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${itemClassName} ${
               active
                 ? "text-white [&_svg]:text-[#ff8f63]"
                 : "text-[#4b5568] hover:bg-[#e4e9f1]/70 hover:text-[#121521] [&_svg]:text-[#4b5568]"
@@ -93,14 +101,40 @@ export function SlidingNav({ items, className = "", itemClassName = "px-3 py-2",
 }
 
 const TOP_NAV_ITEMS = [
-  { href: "/", label: "Beranda", exact: true },
-  { href: "/events", label: "Jelajahi Event", exact: false },
+  { id: "home", href: "/", label: "Beranda" },
+  { id: "explore", href: "/events", label: "Jelajahi Event" },
+  { id: "free", href: "/events?type=FREE", label: "Event Gratis" },
+  { id: "upcoming", href: "/events?date=upcoming", label: "Akan Datang" },
+  { id: "paid", href: "/events?type=PAID", label: "Berbayar" },
 ];
 
 export function TopNavLinks() {
+  const searchParams = useSearchParams();
+  const typeParam = searchParams.get("type") ?? "";
+  const dateParam = searchParams.get("date") ?? "";
+  const searchKey = `${typeParam}:${dateParam}`;
+
+  const isTopActive = (item, pathname) => {
+    if (item.id === "home") return pathname === "/";
+    if (item.id === "free") return pathname === "/events" && typeParam === "FREE" && !dateParam;
+    if (item.id === "paid") return pathname === "/events" && typeParam === "PAID" && !dateParam;
+    if (item.id === "upcoming") return pathname === "/events" && dateParam === "upcoming" && !typeParam;
+    if (item.id === "explore") {
+      if (pathname.startsWith("/events/")) return true;
+      return pathname === "/events" && typeParam !== "FREE" && typeParam !== "PAID" && dateParam !== "upcoming";
+    }
+    return false;
+  };
+
   return (
-    <nav aria-label="Navigasi utama" className="hidden md:block">
-      <SlidingNav items={TOP_NAV_ITEMS} className="flex items-center gap-1.5" itemClassName="px-3 py-1.5" />
+    <nav aria-label="Navigasi utama" className="hidden lg:block">
+      <SlidingNav
+        items={TOP_NAV_ITEMS}
+        isItemActive={isTopActive}
+        dependencyKey={searchKey}
+        className="flex items-center gap-1"
+        itemClassName="px-3 py-1.5"
+      />
     </nav>
   );
 }
