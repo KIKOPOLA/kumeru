@@ -4,6 +4,19 @@
 
 > KUMERU adalah direktori penemuan event, bukan marketplace tiket. Event berbayar menampilkan harga resmi serta tautan pendaftaran eksternal milik penyelenggara tanpa payment gateway internal.
 
+## Pemenuhan Aspek Wajib (JavaScript Full-Stack & CRUD)
+
+- **100% JavaScript (ESM):** Seluruh aplikasi (`src/`, `prisma/seed.js`, `tests/`, konfigurasi) ditulis menggunakan JavaScript tanpa TypeScript.
+- **CRUD Lengkap:**
+  - **Event** (`Create`, `Read`, `Update`, `Delete` + toggle `DRAFT`/`PUBLISHED` + unggah poster lokal)
+  - **Category** (`Create`, `Read`, `Update`, `Delete` + proteksi kategori terpakai)
+  - **Bookmark** (`Create`, `Read`, `Delete` per pengguna)
+  - **User Profile** (`Read`, `Update` nama & password)
+- **1. Security (Auth):** Sesi cookie terenkripsi `httpOnly` (`iron-session`), password hashing `bcryptjs` (cost 12 + pelindung timing-attack), proteksi role `ADMIN`/`USER` & kepemilikan data di server (`src/lib/auth.js`), validasi Zod, anti-CSRF `assertSameOrigin`, anti-open-redirect, dan validasi *magic-byte* upload gambar.
+- **2. Database:** PostgreSQL 18 + Prisma 7 (`@prisma/adapter-pg`), relasi `User`, `Category`, `Event`, `Bookmark`, index pencarian, migrasi terstruktur, dan seed idempotent.
+- **3. UI/UX:** Desain editorial responsif dengan palet *Nordic slate mist* nyaman di mata, `SlidingNav` interaktif, `SelectMenu` aksesibel, dialog konfirmasi, skeleton streaming, toast notifikasi, serta 5 poster 4:5 lokal.
+- **4. Testing:** Pengujian otomatis menggunakan Vitest pada `tests/` (validasi, auth & RBAC, CRUD event/kategori/profil, bookmark, dan keamanan upload).
+
 ## Fitur Utama
 
 - **Eksplorasi Publik:** Beranda kurasi, halaman katalog `/events` dengan pencarian kata kunci, filter kategori, filter biaya (`FREE`/`PAID`), filter rentang tanggal, pengurutan (`newest`/`soonest`), serta pagination.

@@ -8,7 +8,7 @@
 
 ## 2. Daftar Test Case & Hasil Aktual
 
-Seluruh hasil di bawah berasal dari eksekusi nyata `npm test` (**4 file test, 17 test case — seluruhnya PASS**):
+Seluruh hasil di bawah berasal dari eksekusi nyata `npm test` (**5 file test, 19 test case — seluruhnya PASS**):
 
 | ID | File Test | Skenario yang Diuji | Expected Result | Actual Result | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -29,6 +29,8 @@ Seluruh hasil di bawah berasal dari eksekusi nyata `npm test` (**4 file test, 17
 | TC-15 | `tests/events-and-bookmarks.test.js` | Pencarian kata kunci, filter kategori + `PAID`, pengurutan `soonest`, & pagination (11 event -> 9 + 2) | Halaman 1 berisi 9 item, halaman 2 berisi 2 item; filter mengembalikan hasil tepat | Sesuai | PASS |
 | TC-16 | `tests/events-and-bookmarks.test.js` | Bookmark idempotent anti-duplikasi, isolasi kepemilikan antar user (`user_A` vs `user_B`), & cascade saat event dihapus | Klik ganda tetap 1 bookmark; `user_B` tidak bisa melihat/menghapus milik `user_A`; hapus event membersihkan bookmark | Sesuai | PASS |
 | TC-17 | `tests/auth-and-rbac.test.js` | Proteksi CSRF `assertSameOrigin` pada REST Route Handlers (`Origin` lintas domain & `Sec-Fetch-Site: cross-site`) | Request lintas situs ditolak `403`; request same-origin diterima `200` | Sesuai | PASS |
+| TC-18 | `tests/categories-and-profile.test.js` | CRUD Kategori (create, blokir duplikat, update slug, blokir hapus saat dipakai event, hapus saat kosong) | Kategori terkelola penuh dan aman dari penghapusan saat masih dipakai | Sesuai | PASS |
+| TC-19 | `tests/categories-and-profile.test.js` | Update nama profil & ubah password dengan verifikasi password lama | Password lama salah ditolak; password baru tersimpan ter-hash `bcryptjs` | Sesuai | PASS |
 
 ## 3. Temuan Bug & Perbaikan Selama Pengujian
 
